@@ -1,0 +1,11 @@
+{
+  "name": "hunk-reviewed",
+  "version": "0.1.0",
+  "description": "Mark files as reviewed in Hunk, like GitHub's Viewed checkbox",
+  "type": "module",
+  "keywords": ["hunk", "hunk-extension", "code-review", "diff"],
+  "hunk": {
+    "apiVersion": 27,
+    "extensions": ["./index.ts"]
+  }
+}
