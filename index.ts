@@ -4,17 +4,17 @@
  *   x  toggle the selected file as reviewed, then jump to the next unreviewed file
  *   X  show or hide reviewed files (shown at the bottom of the list by default)
  *
- * A file's reviewed mark is tied to its exact patch text: when the diff for that file changes (new commit,
- * different base, edited working tree), it counts as unreviewed again. Marks are stored per review directory in
- * ~/.config/hunk/reviewed-files.json, so they survive restarts.
+ * A file's reviewed mark is tied to what its diff shows (see review-hash.ts): editing the change, or the code right
+ * around it, makes the file unreviewed again, while a rebase that only moves the change keeps the mark. Marks are
+ * stored per review directory in ~/.config/hunk/reviewed-files.json, so they survive restarts.
  *
  * Commands: hunk-reviewed.toggle, hunk-reviewed.toggleHidden, hunk-reviewed.clear (rebind under [keybindings]).
  */
 import type { ExtensionChangeset, ExtensionDiffFile, ExtensionStatusLineControls, HunkExtensionAPI } from "hunkdiff/extension";
-import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
+import { reviewHash } from "./review-hash";
 
 const STATE_PATH = join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), "hunk", "reviewed-files.json");
 const CHANGED_EVENT = "reviewed:changed";
@@ -51,7 +51,7 @@ function saveState(): void {
 }
 
 function patchHash(file: { patch: string }): string {
-  return createHash("sha256").update(file.patch).digest("hex").slice(0, 16);
+  return reviewHash(file.patch);
 }
 
 function isReviewed(cwd: string, path: string, hash: string): boolean {
