@@ -19,7 +19,8 @@ hunk extension install mikeclarke/hunk-reviewed
 hunk diff
 ```
 
-Press `s` if the Files pane is hidden. If you're working from a clone, see
+Press `s` if the Files pane is hidden. To pin this release, use
+`hunk extension install mikeclarke/hunk-reviewed@v0.1.0`. If you're working from a clone, see
 [Local development](#local-development) to load uncommitted changes.
 
 ## Review a diff

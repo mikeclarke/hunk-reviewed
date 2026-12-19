@@ -55,6 +55,7 @@ function setup(files: ExtensionDiffFile[], path = stateFile()) {
   const notifications: string[] = [];
   const events = new Map<string, Function>();
   const commands = new Map<string, Function>();
+  const cli = new Map<string, Function>();
   const bindings = new Map<string, readonly string[]>();
   const host = {
     config: {},
@@ -66,7 +67,9 @@ function setup(files: ExtensionDiffFile[], path = stateFile()) {
       commands.set(id, fn);
       if (key) bindings.set(id, typeof key === "string" ? [key] : key);
     },
-    registerCliCommand() {},
+    registerCliCommand({ name }: { name: string }, fn: Function) {
+      cli.set(name, fn);
+    },
     registerLineHighlighter() {},
     on(event: string, fn: Function) {
       events.set(event, fn);
@@ -124,6 +127,7 @@ function setup(files: ExtensionDiffFile[], path = stateFile()) {
     load,
     notifications,
     events,
+    cli,
     bindings,
     get selected() {
       return selected;
@@ -381,6 +385,19 @@ test("a large reviewed hunk stays checked without exceeding Hunk's highlight lim
   const queue = new Queue([large], new Map([[large.path, identify(large)]]));
   expect(dimLines(queue.order[0])).toEqual([]);
   expect(queue.done).toBe(1);
+});
+
+test("CLI help succeeds before or after export and invalid arguments fail", async () => {
+  const reviewed = setup([]).cli.get("reviewed")!;
+  const output: string[] = [];
+  const stdout = { write: async (text: string) => output.push(text) };
+  for (const args of [[], ["--help"], ["-h"], ["export", "--help"], ["export", "-h"]]) {
+    expect(await reviewed(args, { stdout })).toEqual({ kind: "exit", code: 0 });
+    expect(output.pop()).toContain("Usage: hunk reviewed export");
+  }
+  for (const args of [["unknown"], ["export", "extra"], ["unknown", "--help"]]) {
+    expect(await reviewed(args, { stdout })).toEqual({ kind: "exit", code: 2 });
+  }
 });
 
 test("export includes active note counts and remaining hunk numbers without source text", () => {

@@ -23,10 +23,12 @@ export function registerExport(hunk: HunkExtensionAPI) {
     { name: "reviewed", summary: "Print the latest saved review queue", usage: "export" },
     async (args, ctx) => {
       if (args.length !== 1 || args[0] !== "export") {
+        const flags = args[0] === "export" ? args.slice(1) : args;
+        const help = flags.length === 1 && (flags[0] === "--help" || flags[0] === "-h");
         await ctx.stdout.write(
           "Usage: hunk reviewed export\nPrint the last snapshot saved with Extensions → Export remaining review.\n",
         );
-        return { kind: "exit", code: args.length && args[0] !== "--help" ? 2 : 0 };
+        return { kind: "exit", code: !args.length || help ? 0 : 2 };
       }
       let contents: string;
       try {
