@@ -1,8 +1,22 @@
 {
   "name": "hunk-reviewed",
   "version": "0.1.0",
-  "description": "Mark files as reviewed in Hunk, like GitHub's Viewed checkbox",
+  "description": "Track reviewed files and hunks in Hunk and return to changes that need another look",
+  "license": "MIT",
   "type": "module",
+  "scripts": {
+    "test": "bun test"
+  },
+  "files": [
+    "index.ts",
+    "review.ts",
+    "pane.tsx",
+    "queue.ts",
+    "review-hash.ts",
+    "storage.ts",
+    "export.ts",
+    "demo/review.gif"
+  ],
   "keywords": ["hunk", "hunk-extension", "code-review", "diff"],
   "hunk": {
     "apiVersion": 27,
