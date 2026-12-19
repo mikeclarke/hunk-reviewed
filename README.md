@@ -102,27 +102,33 @@ browser review untouched.
 
 ## How it compares
 
-**Hunk Reviewed is built for reviews that take more than one sitting.** You can finish
-two hunks, close Hunk and come back to the third. If the author edits the first hunk,
-it goes back on your list too.
+All seven extensions let you mark a file as reviewed. **Hunk Reviewed also saves partial
+reviews.** Check two hunks, quit Hunk and come back to the third.
 
-| Extension | Review unit | After quitting Hunk | How you work through a diff |
-| --- | --- | --- | --- |
-| **Hunk Reviewed** | File or hunk | Saves both locally | Hides completed files in the pane. Resumes at unfinished work, puts changed files first and lets you undo or export what's left. |
-| [meldron/hunk-mark-read][read] | File or folder | Saves locally by default | Check a whole folder, dim read files or hide them from the diff. |
-| [evantravers/hunk-mark-as-reviewed][mark] | File or hunk | Session only | Expand files in a hunk tree, hide reviewed files and use `<` / `>` to step through unfinished **hunks**. |
-| [siargenius/hunk-review-sidebar][sidebar] | File or hunk | Session only | See note threads under hunks, jump to comments and optionally share live progress through a local JSON file. |
-| [RubenFricke/hunk-viewed][ruben] | File or hunk | Session only | Advance through hunks and fold finished files to a single row. Keeps note cards visible when folding is possible. |
-| [jacegodk/hunk-viewed][jace] | File | Saves locally for 30 days | Fold viewed files, work one file at a time or search unviewed files. |
-| [babhishek21/hunk-goodies][goodies] | File | Saves locally for 30 days | Fold viewed files, stage changes and sync GitHub **Viewed** on supported PR reviews. |
+| Extension | Review hunks | Resume later | Hide reviewed | Fold reviewed | Undo | JSON export | Review folders | GitHub sync |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Hunk Reviewed** | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ |
+| [meldron/hunk-mark-read][read] | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ |
+| [evantravers/hunk-mark-as-reviewed][mark] | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| [siargenius/hunk-review-sidebar][sidebar] | ✅ | ❌ | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ |
+| [RubenFricke/hunk-viewed][ruben] | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| [jacegodk/hunk-viewed][jace] | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| [babhishek21/hunk-goodies][goodies] | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ |
+
+✅ includes optional features. **Resume later** means progress survives quitting Hunk.
+**Hide** removes reviewed files from the diff. **Fold** leaves a summary row.
+**Undo** reverses the last review action. **GitHub sync** updates **Viewed** on pull requests.
+
+Hunk Reviewed [exports a snapshot](#export-remaining-work) on request. Review Sidebar
+can share a live JSON file until you quit.
 
 Hunk's [review-triage example][triage] also lets you record a decision and a reason per
 hunk for the current session. It's useful when you want to distinguish approval from
 something that needs investigation.
 
 Compared on **December 18, 2026** using this checkout and the linked source revisions.
-“Session only” means review progress ends when you quit. Several extensions share shortcuts
-or replace the Files pane. Hunk uses the first replacement it loads, so try them one at a time.
+Several extensions share shortcuts or replace the Files pane. Hunk uses the first replacement
+it loads, so try them one at a time.
 
 [read]: https://github.com/meldron/hunk-mark-read/tree/1a76ae85bbd26753314d29db3a89796f1fc63580
 [mark]: https://github.com/evantravers/hunk-mark-as-reviewed/tree/8ca0c4654b629724c29febaeed34f466c6a9bb7c
