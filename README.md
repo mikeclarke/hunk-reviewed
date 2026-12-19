@@ -8,13 +8,6 @@ Use **`>`** to skip ahead or **`<`** to go back without changing your progress.
 
 https://github.com/user-attachments/assets/27ff0e5b-28a9-4132-9276-ba353676c9f9
 
-<details>
-<summary>Watch the 59-second demo as a GIF</summary>
-
-![Press x to review a file, U to undo, and > or < to navigate. The demo shows Focus mode, h to review a hunk, and how to revisit one change after leaving a note.](demo/review.gif)
-
-</details>
-
 [Install](#install) · [Shortcuts](#review-a-diff) · [Compare extensions](#how-it-compares) · [Customize](#customize)
 
 ## Install
